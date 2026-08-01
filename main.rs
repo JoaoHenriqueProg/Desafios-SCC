@@ -60,4 +60,26 @@ fn main() {
     for i in 2..11 {
         println!("p_linear({i}) = {:?}", p_linear(i).unwrap());
     }
+
+    match fib_recursivo(-1) {
+        Err(ErroDeNumero::NegativoNaoAceito) => println!("Erro de numero negativo ok!"),
+        Err(_) => unreachable!("Erro estranho percebido"),
+        Ok(_) => unreachable!("Erro de negativo não percebido")
+    }
+    match fib_linear(-1) {
+        Err(ErroDeNumero::NegativoNaoAceito) => println!("Erro de numero negativo ok!"),
+        Err(_) => unreachable!("Erro estranho percebido"),
+        Ok(_) => unreachable!("Erro de negativo não percebido")
+    }
+
+    match p_recursivo(1) {
+        Err(ErroDeNumero::MenorQueDois) => println!("Erro de numero menor que dois ok!"),
+        Err(_) => unreachable!("Erro estranho percebido"),
+        Ok(_) => unreachable!("Erro de numero menor que dois não percebido")
+    }
+    match p_linear(1) {
+        Err(ErroDeNumero::MenorQueDois) => println!("Erro de numero menor que dois ok!"),
+        Err(_) => unreachable!("Erro estranho percebido"),
+        Ok(_) => unreachable!("Erro de numero menor que dois não percebido")
+    }
 }
